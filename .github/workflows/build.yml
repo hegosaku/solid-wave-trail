@@ -11,7 +11,13 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      
+
+      - name: Setup NDK r26d
+        run: |
+          wget -q https://google.com
+          unzip -q android-ndk-r26d-linux.zip -d /tmp/ndk
+          echo "ANDROID_NDK_ROOT=/tmp/ndk/android-ndk-r26d" >> $GITHUB_ENV
+
       - name: Build Geode Mod
         uses: geode-sdk/build-geode-mod@main
         with:
