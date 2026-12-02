@@ -1,0 +1,20 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build Geode Mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: android64
+          sdk: v4.0.1
+          
