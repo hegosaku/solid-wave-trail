@@ -16,5 +16,6 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           platform: android64
-          sdk: v4.0.1
+          sdk: v4.2.0
+          ndk: r26d
           
