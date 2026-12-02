@@ -12,15 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup NDK r26d
-        run: |
-          wget -q https://google.com
-          unzip -q android-ndk-r26d-linux.zip -d /tmp/ndk
-          echo "ANDROID_NDK_ROOT=/tmp/ndk/android-ndk-r26d" >> $GITHUB_ENV
-
       - name: Build Geode Mod
-        uses: geode-sdk/build-geode-mod@main
+        uses: geode-sdk/build-geode-mod@v1.4.2
         with:
           platform: android64
           sdk: v4.3.1
+          ndk: 26.3.11579264
           
