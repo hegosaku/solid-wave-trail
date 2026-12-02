@@ -16,8 +16,9 @@ jobs:
 
       - name: Install Geode CLI and SDK
         run: |
-          gh release download -R geode-sdk/cli -p "*x86_64*linux*.zip" -O cli.zip
-          unzip -q cli.zip -d /usr/local/bin
+          gh release download -R geode-sdk/cli -p "*linux*.zip"
+          rm -f *arm64* *aarch64*
+          unzip -q *linux*.zip -d /usr/local/bin
           chmod +x /usr/local/bin/geode
           geode sdk install v4.3.1
 
