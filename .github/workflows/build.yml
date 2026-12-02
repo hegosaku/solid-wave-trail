@@ -12,10 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Geode
-        uses: geode-sdk/setup-geode@main
-        with:
-          sdk: v4.3.1
+      - name: Install Geode CLI and SDK
+        run: |
+          curl -fsSL https://github.com -o cli.zip
+          unzip -q cli.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/geode
+          geode sdk install v4.3.1
 
       - name: Build Mod
         env:
