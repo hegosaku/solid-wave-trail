@@ -9,12 +9,14 @@ jobs:
   build:
     name: Build Android
     runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Geode CLI and SDK
         run: |
-          curl -fsSL https://github.com -o cli.zip
+          gh release download -R geode-sdk/cli -p "*linux*.zip" -O cli.zip
           unzip -q cli.zip -d /usr/local/bin
           chmod +x /usr/local/bin/geode
           geode sdk install v4.3.1
