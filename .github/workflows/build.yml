@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Build Android
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       
@@ -16,6 +16,5 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           platform: android64
-          sdk: v4.2.0
-          ndk: r26d
+          sdk: v4.3.1
           
