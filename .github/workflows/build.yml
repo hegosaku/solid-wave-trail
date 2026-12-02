@@ -12,12 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set NDK 26
-        run: echo "ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/26.3.11579264" >> $GITHUB_ENV
-
-      - name: Build Geode Mod
-        uses: geode-sdk/build-geode-mod@main
+      - name: Setup Geode
+        uses: geode-sdk/setup-geode@main
         with:
-          platform: android64
           sdk: v4.3.1
+
+      - name: Build Mod
+        env:
+          ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/26.3.11579264
+        run: geode build -p android64
+
+      - name: Upload Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: custom.solid_wave_trail
+          path: build/*.geode
           
