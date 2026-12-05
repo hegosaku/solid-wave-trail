@@ -7,14 +7,12 @@ class $modify(MySolidWaveTrail, HardStreak) {
     void updateStroke(float dt) {
         HardStreak::updateStroke(dt);
 
+        // Если переключатель включён — делаем след сплошным
         if (Mod::get()->getSettingValue<bool>("solid-trail")) {
-            this->setBlendFunc({GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA});
+            // Убираем прозрачность (делаем сегменты полностью непрозрачными)
             this->setOpacity(255);
-        }
-
-        if (Mod::get()->getSettingValue<bool>("custom-color")) {
-            auto color = Mod::get()->getSettingValue<ccColor3B>("trail-color");
-            this->setColor(color);
+            // Устанавливаем режим смешивания, который убирает "швы" и полупрозрачность
+            this->setBlendFunc({ GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA });
         }
     }
 };
