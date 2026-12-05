@@ -8,22 +8,12 @@
     "id": "custom.solid_wave_trail",
     "name": "Simple Solid Wave Trail",
     "developer": "Custom",
-    "description": "Solid wave trail and custom color for 2.2074",
+    "description": "Делает след волны сплошным (solid).",
     "settings": {
         "solid-trail": {
             "type": "bool",
             "name": "Solid Wave Trail",
             "default": true
-        },
-        "custom-color": {
-            "type": "bool",
-            "name": "Enable Custom Color",
-            "default": false
-        },
-        "trail-color": {
-            "type": "rgb",
-            "name": "Wave Trail Color",
-            "default": [255, 255, 255]
         }
     }
 }
