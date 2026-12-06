@@ -1,14 +1,16 @@
-name: Build Geode Mod
+name: Build Geode Mod (Android64)
 
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build for Windows
+    name: Build for Android64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: geode-sdk/build-geode-mod@v5
         with:
-          platform: win
+          platform: android64
           
