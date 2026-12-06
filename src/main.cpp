@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/HardStreak.hpp>
+#include <vector>
 
 using namespace geode::prelude;
 
@@ -13,12 +14,26 @@ class $modify(ClassicHardStreak, HardStreak) {
     void updateStroke(float dt) {
         HardStreak::updateStroke(dt);
 
-        if (!m_pointArray || m_pointArray->count() < 2) return;
+        if (!m_pointArray || m_pointArray->count() == 0) return;
 
         this->clear();
 
-        // Убираем смещение, из-за которого след улетал вправо-вверх от волны
         CCPoint offset = this->getPosition();
+
+        // Собираем все точки следа + текущую позицию самой волны (m_currentPoint)
+        std::vector<CCPoint> points;
+        unsigned int count = m_pointArray->count();
+        points.reserve(count + 1);
+
+        for (unsigned int i = 0; i < count; ++i) {
+            if (auto node = static_cast<PointNode*>(m_pointArray->objectAtIndex(i))) {
+                points.push_back(node->m_point - offset);
+            }
+        }
+        // Добавляем текущую позицию головы волны, чтобы длинные отрезки не пропадали
+        points.push_back(m_currentPoint - offset);
+
+        if (points.size() < 2) return;
 
         ccColor3B col3 = this->getColor();
         float alpha = m_isSolid ? 1.0f : 0.55f;
@@ -40,16 +55,10 @@ class $modify(ClassicHardStreak, HardStreak) {
 
         float halfWidth = (m_pulseSize * m_waveSize) * 3.0f;
         float innerHalf = halfWidth * 0.45f;
-        unsigned int count = m_pointArray->count();
 
-        for (unsigned int i = 0; i < count - 1; ++i) {
-            auto node1 = static_cast<PointNode*>(m_pointArray->objectAtIndex(i));
-            auto node2 = static_cast<PointNode*>(m_pointArray->objectAtIndex(i + 1));
-            if (!node1 || !node2) continue;
-
-            // Переводим из мировых координат в локальные координаты следа
-            CCPoint p1 = node1->m_point - offset;
-            CCPoint p2 = node2->m_point - offset;
+        for (size_t i = 0; i < points.size() - 1; ++i) {
+            CCPoint p1 = points[i];
+            CCPoint p2 = points[i + 1];
 
             CCPoint diff = p2 - p1;
             float len = diff.getLength();
@@ -59,24 +68,24 @@ class $modify(ClassicHardStreak, HardStreak) {
             CCPoint perp = CCPoint(-dir.y, dir.x) * halfWidth;
             CCPoint ext = dir * halfWidth;
 
-            // 1. Внешний цветной сегмент
+            // Внешний цветной сегмент (против часовой стрелки, чтобы не отсекался)
             CCPoint outerQuad[4] = {
-                p1 - ext + perp,
-                p2 + ext + perp,
+                p1 - ext - perp,
                 p2 + ext - perp,
-                p1 - ext - perp
+                p2 + ext + perp,
+                p1 - ext + perp
             };
             this->drawPolygon(outerQuad, 4, outerColor, 0.0f, {0, 0, 0, 0});
 
-            // 2. Внутренний белый сегмент (если не Solid-режим QOLMod)
+            // Внутренний белый сегмент (даёт яркий белый ромб на каждом изломе)
             if (!m_isSolid) {
                 CCPoint iPerp = CCPoint(-dir.y, dir.x) * innerHalf;
                 CCPoint iExt = dir * innerHalf;
                 CCPoint innerQuad[4] = {
-                    p1 - iExt + iPerp,
-                    p2 + iExt + iPerp,
+                    p1 - iExt - iPerp,
                     p2 + iExt - iPerp,
-                    p1 - iExt - iPerp
+                    p2 + iExt + iPerp,
+                    p1 - iExt + iPerp
                 };
                 this->drawPolygon(innerQuad, 4, innerColor, 0.0f, {0, 0, 0, 0});
             }
