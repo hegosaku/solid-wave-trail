@@ -14,4 +14,11 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
+      - name: Find and copy mod
+        run: find / -name "*.geode" 2>/dev/null -exec cp {} ./ \;
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-wave-trail-android64
+          path: "*.geode"
           
