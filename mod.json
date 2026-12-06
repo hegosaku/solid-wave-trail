@@ -1,12 +1,13 @@
 {
-    "geode": "4.2.0",
-    "gd": {
-        "win": "2.2074",
-        "android": "2.2074"
-    },
-    "id": "custom.solid-wave-trail",
-    "name": "Solid Wave Trail",
-    "version": "v1.0.0",
-    "developer": "Custom",
-    "description": "Solid Wave Trail extracted from Eclipse"
+  "geode": "5.11.2",
+  "gd": {
+    "win": "2.2081",
+    "android": "2.2081",
+    "mac": "2.2081",
+    "ios": "2.2081"
+  },
+  "id": "yourname.classic_wave_trail_21",
+  "name": "Classic Wave Trail 2.1",
+  "version": "v1.0.0",
+  "developer": "YourName"
 }
