@@ -11,15 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the mod
-        id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           sdk: given
           target: Android64
-          combine: true
+      - name: Collect mod
+        run: |
+          mkdir -p out_mod
+          find "$GITHUB_WORKSPACE" /tmp -name "*.geode" -exec cp -n {} out_mod/ \; 2>/dev/null || true
+          ls -la out_mod/
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: classic-wave-trail-android64
-          path: ${{ steps.build.outputs.build-output }}
+          path: out_mod/*.geode
           
