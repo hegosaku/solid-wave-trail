@@ -6,8 +6,9 @@
     "mac": "2.2081",
     "ios": "2.2081"
   },
-  "id": "yourname.classic_wave_trail_21",
-  "name": "Classic Wave Trail 2.1",
+  "id": "hegosaku.classic-wave-trail",
+  "name": "Classic Wave Trail",
   "version": "v1.0.0",
-  "developer": "YourName"
+  "developer": "hegosaku",
+  "description": "Restores the classic 2.1 wave trail segment rendering with overlapping diamonds."
 }
