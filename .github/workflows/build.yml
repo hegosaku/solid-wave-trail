@@ -18,5 +18,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: classic-wave-trail-android64
-          path: build/*.geode
+          path: "**/*.geode"
           
