@@ -6,14 +6,13 @@ on:
 
 jobs:
   build:
-    name: Build for Android64
+    name: Build Android64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the mod
-        uses: geode-sdk/build-geode-mod@main
+      - uses: geode-sdk/build-geode-mod-docker@main
         with:
+          target: android64
           sdk: given
-          target: Android64
           upload: true
           
